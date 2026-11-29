@@ -1,10 +1,15 @@
 <?php
 /**
- * Tierra Veleña – contenido y asistente de configuración.
+ * Tierra Veleña - Contenido y configuración.
  *
- * Módulo integrado en el tema; originalmente se distribuía como el plugin independiente "Tierra Veleña Core".
- * Incluye: productores con autorización, contenido cultural con fuente, vínculo con productos de WooCommerce,
- * buscador, pago simulado, formulario de contacto y asistente de configuración.
+ * Módulo del tema encargado de gestionar:
+ * - Productores.
+ * - Contenido cultural.
+ * - Integración con productos de WooCommerce.
+ * - Buscador.
+ * - Proceso de pago simulado.
+ * - Formulario de contacto.
+ * - Asistente de configuración.
  *
  * @package tierra-velena
  */
