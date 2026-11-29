@@ -1,46 +1,28 @@
+# Tierra Veleña
 
-# TIERRA VELEÑA
-
-**Plataforma web de comercio electrónico y divulgación cultural** dedicada a los productos artesanales y tradicionales de Vélez, Santander.
-
-Proyecto de grado de Ingeniería de Sistemas de la Universidad Nacional Abierta y a Distancia (UNAD).
+Plataforma web de comercio electrónico y divulgación cultural para productos artesanales y tradicionales de Vélez, Santander. Proyecto de grado de Ingeniería de Sistemas, Universidad Nacional Abierta y a Distancia (UNAD).
 
 **Autoras:** Mayerly Barrera Díaz y Yennifer Yulixa Álvarez García.
 
-## Sitio web del proyecto
-
-🌐 [Visitar Tierra Veleña](https://tierravelena.rf.gd/)
-
-## Descripción
-
-Tierra Veleña es una propuesta digital orientada a promover la cultura, las tradiciones y los productos representativos de Vélez, Santander, mediante una plataforma web que integra comercio electrónico y divulgación cultural.
-
-El proyecto busca dar visibilidad a los productos tradicionales y contribuir a la difusión del patrimonio cultural de la región.
-
-> **Prototipo académico:** el proceso de pago es simulado. No se procesan pagos reales ni se solicitan datos bancarios.
+> Prototipo académico: el pago es simulado. No se procesan pagos reales ni se solicitan datos bancarios.
 
 ## Contenido del repositorio
 
 | Carpeta | Descripción |
 |---|---|
-| `tierra-velena/` | Código fuente del tema de WordPress: PHP, CSS, JavaScript, imágenes, iconos y tipografías. |
+| `tierra-velena/` | Código fuente del tema de WordPress (PHP, CSS, JavaScript, imágenes, iconos y tipografías). |
 | `docs/` | Documentación técnica del proyecto. |
 
-## Tecnologías utilizadas
+## Requisitos
 
-- WordPress
+- WordPress 6.0 o superior
+- PHP 7.4 o superior
 - WooCommerce
-- PHP
-- CSS
-- JavaScript
 
-## Licencias
+## Instalación
 
-- Código: GPL-2.0-or-later.
-- Tipografías Bitter y Source Sans 3: SIL Open Font License 1.1.
+Comprimir la carpeta `tierra-velena/` en un ZIP y subirlo en *Apariencia > Temas > Añadir nuevo > Subir tema*. El procedimiento completo está en `docs/INSTALACION.md`.
 
-## Proyecto académico
+## Licencia
 
-**Universidad Nacional Abierta y a Distancia (UNAD)**
-
-Ingeniería de Sistemas – Fase 4.
+Código: GPL-2.0-or-later. Tipografías Bitter y Source Sans 3: SIL Open Font License 1.1.
