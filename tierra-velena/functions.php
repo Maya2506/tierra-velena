@@ -2,6 +2,9 @@
 /**
  * Tierra Veleña – funciones del tema.
  *
+ * Configuración del tema, utilidades de plantilla, integración con WooCommerce,
+ * banner por sección, galería de la portada y gestión de caché.
+ *
  * @package tierra-velena
  */
 
@@ -11,10 +14,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'TVT_VERSION', '2.6.1' );
 
-/* Contenido y asistente: van dentro del tema. Si un plugin "Tierra Veleña Core" ya está activo, se respeta y se avisa. */
+/*
+ * Carga el módulo de contenido y asistente (inc/contenido.php). Si el plugin heredado "Tierra Veleña Core"
+ * está activo (constante TV_CORE_VERSION definida), el módulo del tema no se carga y se muestra un aviso
+ * en el panel de administración.
+ */
 if ( ! defined( 'TV_CORE_VERSION' ) ) {
 	require_once get_template_directory() . '/inc/contenido.php';
 }
+/* Aviso del panel cuando el plugin heredado sigue activo; incluye el formulario que ejecuta tvt_arreglar_todo(). */
 add_action( 'admin_notices', 'tvt_notice_plugin_viejo' );
 function tvt_notice_plugin_viejo() {
 	if ( defined( 'TVT_CORE_EMBEDDED' ) || ! defined( 'TV_CORE_VERSION' ) || ! current_user_can( 'activate_plugins' ) ) {
@@ -26,7 +34,11 @@ function tvt_notice_plugin_viejo() {
 	echo '<input type="hidden" name="action" value="tvt_arreglar_todo"><p><button class="button button-primary button-hero" type="submit">Arreglar todo con un clic (desactivar plugin viejo y dejar «¿Quiénes somos?» como inicio)</button></p></form></div>';
 }
 
-/* Un clic: desactiva el plugin viejo (no lo borra) y, ya con el tema solo, aplica la portada en la siguiente carga. */
+/*
+ * Desactiva (sin eliminar) los plugins activos cuyo nombre coincide con "tierra-velena" o "tierra-veleña" y
+ * establece la opción tvt_auto_home, que hace que el panel aplique la configuración de portada en la
+ * siguiente carga (ver el hook admin_init en inc/contenido.php).
+ */
 add_action( 'admin_post_tvt_arreglar_todo', 'tvt_arreglar_todo' );
 function tvt_arreglar_todo() {
 	if ( ! current_user_can( 'activate_plugins' ) ) {
@@ -48,7 +60,11 @@ function tvt_arreglar_todo() {
 	exit;
 }
 
-/* Evita cabeceras/avisos duplicados que un plugin viejo imprima justo después de <body>. */
+/*
+ * Elimina todas las funciones enganchadas a wp_body_open para evitar cabeceras o avisos duplicados que
+ * imprima un plugin heredado justo después de <body>. Advertencia: también anula las de cualquier otro plugin
+ * que use ese hook.
+ */
 add_action(
 	'template_redirect',
 	function () {
@@ -122,7 +138,7 @@ function tvt_cart_count() {
 	return 0;
 }
 
-/* El contador del carrito se actualiza solo al añadir productos (sin recargar). */
+/* Fragmento AJAX de WooCommerce: actualiza el contador del encabezado (span.tv-cartcount) al añadir productos, sin recargar. */
 add_filter( 'woocommerce_add_to_cart_fragments', 'tvt_cart_fragment' );
 function tvt_cart_fragment( $fragments ) {
 	$fragments['span.tv-cartcount'] = '<span class="tv-cartcount">' . tvt_cart_count() . '</span>';
@@ -172,7 +188,7 @@ function tvt_card( $post_id, $kind ) {
 	if ( has_post_thumbnail( $post_id ) ) {
 		echo '<a class="tv-card__img" href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">' . get_the_post_thumbnail( $post_id, 'medium_large' ) . '</a>';
 	} else {
-		/* Sin foto: ilustración original del tema. Para poner la foto real: editar la entrada > "Imagen destacada". */
+		/* Sin imagen destacada: se usa una ilustración del tema (iconos/productor.svg o iconos/montana.svg). */
 		$ico = ( 'productor' === $kind ) ? 'productor' : 'montana';
 		echo '<a class="tv-card__img tv-card__img--ilustracion" href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true"><img src="' . tvt_img( 'iconos/' . $ico . '.svg' ) . '" width="120" height="120" alt=""></a>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
@@ -196,6 +212,10 @@ function tvt_card( $post_id, $kind ) {
 }
 
 /* ---------- WooCommerce: estructura y catálogo ---------- */
+/*
+ * Sustituye el contenedor y la barra lateral predeterminados de WooCommerce por el <main> del tema
+ * (tvt_wc_open / tvt_wc_close) e inserta la barra de filtros antes del listado de productos.
+ */
 add_action( 'init', 'tvt_wc_layout' );
 function tvt_wc_layout() {
 	if ( ! tvt_has_wc() ) {
@@ -220,15 +240,15 @@ add_filter( 'loop_shop_columns', function () {
 } );
 
 /*
- * Fotos del catálogo SIN RECORTE. WooCommerce usa por defecto "woocommerce_thumbnail" (300 × 300, recortada
- * al centro): esa miniatura ya viene cortada del servidor y ningún CSS puede devolver lo que se recortó.
- * "medium_large" (768 px de ancho) conserva la foto completa y es nítida en pantallas de alta densidad.
+ * Tamaño de imagen del catálogo. WooCommerce usa por defecto "woocommerce_thumbnail" (300 × 300, recortada al
+ * centro); ese recorte se aplica al generar la miniatura y no puede revertirse con CSS. "medium_large"
+ * (768 px de ancho) conserva las proporciones originales y se ve nítido en pantallas de alta densidad.
  */
 add_filter( 'single_product_archive_thumbnail_size', function () {
 	return 'medium_large';
 } );
 
-/* Categorías y buscador sobre el catálogo: filtros reales de WooCommerce. */
+/* Barra de filtros del catálogo: buscador [tv_buscador] (si está registrado) y enlaces a las categorías de producto, excepto la categoría sin clasificar. */
 function tvt_shop_tools() {
 	if ( ! taxonomy_exists( 'product_cat' ) ) {
 		return;
@@ -257,6 +277,7 @@ function tvt_shop_tools() {
 }
 
 /* ---------- Banner de cada página (fondo, guirnalda y colibrí) ---------- */
+/* Devuelve la variante de color del banner según el tipo de página; se usa como sufijo de la clase tv-banner--{variante}. */
 function tvt_variant() {
 	if ( is_post_type_archive( 'tv_productor' ) || is_singular( 'tv_productor' ) || is_page( 'nuestros-productores' ) ) {
 		return 'rosado';
@@ -290,7 +311,7 @@ function tvt_subtitle() {
 	return isset( $map[ $v ] ) ? $map[ $v ] : '';
 }
 
-/* Cada sección lleva sus propios instrumentos típicos: entre todas las páginas aparecen los 13. */
+/* Iconos de instrumentos típicos del banner, según la variante. Entre las variantes se reparten 12 instrumentos; la guitarra aparece en la portada. */
 function tvt_banner_instrumentos() {
 	$map = array(
 		'verde'     => array( 'alfandoque', 'chucho' ),
@@ -333,7 +354,12 @@ add_filter(
 	}
 );
 
-/* ---------- Galería «Vélez en imágenes» (carrusel de la portada) ---------- */
+/* ---------- Galería «Vélez en imágenes» (portada) ---------- */
+/*
+ * Devuelve las diapositivas de la galería. Si la opción tvt_galeria_ids contiene IDs de adjuntos, se usan
+ * esas imágenes ('propia' => true); en caso contrario se usan las fotos incluidas en assets/img/fotos/
+ * ('propia' => false).
+ */
 function tvt_galeria_items() {
 	$ids = array_filter( array_map( 'absint', explode( ',', (string) get_option( 'tvt_galeria_ids', '' ) ) ) );
 	$out = array();
@@ -348,7 +374,7 @@ function tvt_galeria_items() {
 	if ( $out ) {
 		return array( 'items' => $out, 'propia' => true );
 	}
-	/* Fotos que vienen con el tema. Se reemplazan todas desde «Galería de Vélez». */
+	/* Respaldo: fotos incluidas en el tema. Se sustituyen al guardar una selección en el panel «Galería de Vélez». */
 	$f = array(
 		array( 'iglesia-plaza.jpg', 'Iglesia de Vélez vista desde la plaza, con sus dos torres', 'La iglesia y la plaza de Vélez' ),
 		array( 'traje-mujer.jpg', 'Mujer con el traje típico veleño: blusa blanca bordada, falda plisada azul y sombrero', 'Traje típico veleño' ),
@@ -390,6 +416,11 @@ function tvt_guardar_galeria() {
 	wp_safe_redirect( add_query_arg( array( 'page' => 'tvt-galeria', 'ok' => 1 ), admin_url( 'admin.php' ) ) );
 	exit;
 }
+/*
+ * Página de administración «Galería de Vélez». Los adjuntos se eligen con el selector de medios de WordPress;
+ * el orden y la eliminación se resuelven en el navegador y se guardan como lista de IDs en tvt_galeria_ids.
+ * Incluye también el botón que vacía la caché (tvt_purgar_cache).
+ */
 function tvt_galeria_admin() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
@@ -454,7 +485,7 @@ function tvt_galeria_admin() {
 }
 
 
-/* Carrusel 3D como bloque reutilizable: portada y shortcode [tv_galeria] (pegar en cualquier página con un bloque «Shortcode»). */
+/* Genera el marcado de la galería (cambio de foto por desvanecimiento; comportamiento en assets/js/galeria.js). Se usa en la portada y mediante el shortcode [tv_galeria]. */
 function tvt_galeria_html() {
 	wp_enqueue_script( 'tvt-galeria', get_template_directory_uri() . '/assets/js/galeria.js', array(), TVT_VERSION, true );
 	$g = tvt_galeria_items();
@@ -502,7 +533,7 @@ function tvt_purgar_cache() {
 	do_action( 'tvt_purgar_cache' );
 	if ( function_exists( 'wp_cache_flush' ) ) { wp_cache_flush(); }
 }
-/* Al subir una versión nueva del tema (aunque ya estuviera activo), se vacía la caché una sola vez. */
+/* Vacía la caché una sola vez por versión: compara TVT_VERSION con la opción tvt_ver_cache, incluso si el tema ya estaba activo. */
 add_action( 'admin_init', function () {
 	if ( get_option( 'tvt_ver_cache' ) !== TVT_VERSION ) {
 		tvt_purgar_cache();
@@ -510,7 +541,7 @@ add_action( 'admin_init', function () {
 	}
 } );
 add_action( 'after_switch_theme', 'tvt_purgar_cache' );
-/* Las páginas públicas piden no guardarse en caché: así un cambio (fotos, textos) llega a todos de inmediato. */
+/* Las páginas públicas para visitantes sin sesión se marcan como no almacenables en caché (DONOTCACHEPAGE y nocache_headers()). */
 add_action( 'template_redirect', function () {
 	if ( is_admin() || is_user_logged_in() ) {
 		return;

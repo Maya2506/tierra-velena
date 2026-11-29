@@ -1,9 +1,9 @@
 <?php
 /**
- * Tierra Veleña – contenido y asistente (antes un plugin aparte; ahora va dentro del tema
- * para que solo haya que subir UN archivo).
+ * Tierra Veleña – contenido y asistente de configuración.
  *
- * Productores con autorización, contenido cultural con fuente, vínculo con productos de WooCommerce,
+ * Módulo integrado en el tema; originalmente se distribuía como el plugin independiente "Tierra Veleña Core".
+ * Incluye: productores con autorización, contenido cultural con fuente, vínculo con productos de WooCommerce,
  * buscador, pago simulado, formulario de contacto y asistente de configuración.
  *
  * @package tierra-velena
@@ -144,6 +144,10 @@ function tv_save_meta( $post_id, $post ) {
 }
 
 /* ============ 4. Privacidad: solo se muestra lo autorizado / con fuente ============ */
+/*
+ * Criterio de publicación: un productor es visible solo si tiene la autorización marcada (_tv_autorizado = 1);
+ * un contenido cultural, solo si tiene fuente (_tv_fuente no vacío). Corresponde a RNF-04 y RF-04.
+ */
 function tv_is_visible( $post_id ) {
 	$type = get_post_type( $post_id );
 	if ( 'tv_productor' === $type ) {
@@ -160,6 +164,10 @@ add_filter( 'query_vars', function ( $vars ) {
 	return $vars;
 } );
 
+/*
+ * Aplica el criterio de tv_is_visible() a la consulta principal de los archivos de productores y de cultura
+ * (meta_query). Además filtra productos por productor con el parámetro de URL tv_productor, que envía [tv_buscador].
+ */
 add_action( 'pre_get_posts', 'tv_filter_queries' );
 function tv_filter_queries( $q ) {
 	if ( is_admin() || ! $q->is_main_query() ) {
@@ -179,6 +187,7 @@ function tv_filter_queries( $q ) {
 	}
 }
 
+/* Responde 404 en la ficha individual de un productor o contenido que no cumple tv_is_visible(), salvo para quien puede editarlo. */
 add_action( 'template_redirect', 'tv_block_unauthorized' );
 function tv_block_unauthorized() {
 	if ( is_singular( array( 'tv_productor', 'tv_cultura' ) ) && ! tv_is_visible( get_queried_object_id() ) && ! current_user_can( 'edit_post', get_queried_object_id() ) ) {
@@ -190,6 +199,11 @@ function tv_block_unauthorized() {
 }
 
 /* ============ 5. Detalles en páginas de productor y de cultura ============ */
+/*
+ * Añade datos estructurados al contenido de la vista individual (solo en el bucle principal):
+ * productor -> aviso si es de demostración, oficio, zona y productos asociados (hasta 12);
+ * contenido cultural -> fuente, autoría y fecha de consulta.
+ */
 add_filter( 'the_content', 'tv_append_details' );
 function tv_append_details( $content ) {
 	if ( ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
@@ -259,6 +273,11 @@ function tv_product_box_front( $product_id ) {
 	return $html ? '<div class="tv-ficha-extra">' . $html . '</div>' : '';
 }
 
+/*
+ * Compatibilidad con plantillas de bloques: antepone el cuadro de productor y contexto cultural al bloque
+ * woocommerce/product-details y marca $GLOBALS['tv_ficha_printed'] para que tv_classic_product_box() no lo
+ * imprima por segunda vez en plantillas clásicas.
+ */
 add_filter( 'render_block', 'tv_render_product_block', 10, 2 );
 function tv_render_product_block( $block_content, $block ) {
 	if ( isset( $block['blockName'] ) && 'woocommerce/product-details' === $block['blockName'] && is_singular( 'product' ) ) {
@@ -340,6 +359,11 @@ function tv_shortcode_contacto() {
 	return $out;
 }
 
+/*
+ * Procesa el formulario de contacto: verifica el nonce, descarta envíos con el campo trampa (tv_web) relleno,
+ * sanitiza y valida nombre, correo, mensaje y consentimiento, envía el mensaje con wp_mail() al correo del
+ * administrador y redirige a la página de origen con tv_envio=ok o tv_envio=error.
+ */
 add_action( 'admin_post_nopriv_tv_contacto', 'tv_handle_contacto' );
 add_action( 'admin_post_tv_contacto', 'tv_handle_contacto' );
 function tv_handle_contacto() {
@@ -457,6 +481,7 @@ function tv_form( $action, $label, $class = 'button button-primary', $confirm = 
 	return $out;
 }
 
+/* Exige el permiso manage_options y valida el nonce de la acción del asistente. */
 function tv_guard( $action ) {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		wp_die( 'Sin permisos.' );
@@ -497,7 +522,11 @@ function tv_create_page( $slug, $title, $content ) {
 	return is_wp_error( $id ) ? 0 : (int) $id;
 }
 
-/* Busca la página «¿Quiénes somos?» de la compañera (en su sitio tiene la dirección /sample-page/). */
+/*
+ * Localiza la página «¿Quiénes somos?» ya publicada: primero por los slugs quienes-somos y sample-page
+ * (en el sitio original la página tenía la dirección /sample-page/) y, si no, por título entre todas las
+ * páginas publicadas. Devuelve su ID o 0 si no existe.
+ */
 function tv_find_quienes() {
 	foreach ( array( 'quienes-somos', 'sample-page' ) as $slug ) {
 		$p = get_page_by_path( $slug );
@@ -619,6 +648,7 @@ function tv_refresh_menus() {
 	set_theme_mod( 'nav_menu_locations', $locs );
 }
 
+/* Crea un contenido identificado por la clave _tv_demo_key, o devuelve el existente: la operación es idempotente. */
 function tv_keyed_post( $key, $args, $meta = array() ) {
 	$found = get_posts( array( 'post_type' => 'any', 'post_status' => 'any', 'numberposts' => 1, 'meta_key' => '_tv_demo_key', 'meta_value' => $key, 'fields' => 'ids' ) );
 	if ( $found ) {
@@ -688,7 +718,7 @@ function tv_admin_page() {
 	echo tv_form( 'tv_load_demo', 'Cargar datos de demostración' ); // phpcs:ignore WordPress.Security.EscapeOutput
 	echo tv_form( 'tv_remove_demo', 'Eliminar datos de demostración', 'button', 'Se eliminarán únicamente los productores y productos de demostración. ¿Continuar?' ); // phpcs:ignore WordPress.Security.EscapeOutput
 
-	/* Páginas que no son de Tierra Veleña: para revisarlas con calma. */
+	/* Páginas ajenas al tema (se excluyen las gestionadas, las de WooCommerce y quienes-somos/sample-page): solo se listan para revisión manual. */
 	$gest = array_keys( tv_managed_pages() );
 	$gest[] = 'quienes-somos';
 	$gest[] = 'sample-page';
@@ -718,6 +748,10 @@ function tv_admin_page() {
 	echo '</div>';
 }
 
+/*
+ * Paso 1. Configura la moneda (COP, sin decimales, separadores colombianos), desactiva el cálculo de impuestos,
+ * habilita la pasarela "cod" como «Pago simulado», desactiva bacs, cheque y paypal, y crea las categorías base.
+ */
 add_action( 'admin_post_tv_setup_store', 'tv_do_setup_store' );
 function tv_do_setup_store() {
 	tv_guard( 'tv_setup_store' );
@@ -756,7 +790,11 @@ function tv_do_setup_home() {
 	tv_done( tv_apply_home() );
 }
 
-/* Lógica de la portada; devuelve la clave del mensaje. */
+/*
+ * Paso 2. Localiza la página «¿Quiénes somos?» o, si no existe, la crea desde inc/quienes-somos-original.html;
+ * la establece como página de inicio y reconstruye los menús. Devuelve la clave del mensaje que muestra el panel
+ * (home, home_new o home_error).
+ */
 function tv_apply_home() {
 	$creada = false;
 	$id     = tv_find_quienes();
@@ -772,7 +810,7 @@ function tv_apply_home() {
 		$page    = get_post( $id );
 		$content = $page->post_content;
 		$shop    = tvt_shop_url();
-		/* El botón original llevaba a la portada anterior (la tienda). Ahora la portada es esta página: se apunta a la tienda. */
+		/* Reapunta el botón «inicio a MI TIENDA» a la tienda (la portada pasa a ser esta página) y guarda el contenido previo en el meta _tv_backup_content. */
 		if ( $shop && false !== strpos( $content, 'inicio a MI TIENDA' ) ) {
 			$nuevo = preg_replace_callback(
 				'#(<a class="wp-block-button__link[^"]*"[^>]*href=")[^"]*("[^>]*>)inicio a MI TIENDA(</a>)#u',
@@ -787,14 +825,14 @@ function tv_apply_home() {
 				wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $nuevo ) ) );
 			}
 		}
-		/* Dirección más clara que /sample-page/ (WordPress redirige la anterior). */
+		/* Cambia el slug sample-page por quienes-somos si este último está libre; WordPress redirige la dirección anterior. */
 		if ( 'sample-page' === $page->post_name && ! get_page_by_path( 'quienes-somos' ) ) {
 			wp_update_post( wp_slash( array( 'ID' => $id, 'post_name' => 'quienes-somos' ) ) );
 		}
 	}
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $id );
-	/* La tienda NO se toca (ni su contenido ni su dirección); solo se aclara el nombre si se llamaba «Catálogo». */
+	/* La tienda no se modifica; únicamente se renombra su título si era «Catálogo». */
 	if ( function_exists( 'wc_get_page_id' ) ) {
 		$shop_id = (int) wc_get_page_id( 'shop' );
 		if ( $shop_id > 0 && 'Catálogo' === get_the_title( $shop_id ) ) {
@@ -808,7 +846,7 @@ function tv_apply_home() {
 	return $creada ? 'home_new' : 'home';
 }
 
-/* Tras desactivar el plugin viejo: se aplica la portada una sola vez. */
+/* Aplica tv_apply_home() una sola vez tras desactivar el plugin heredado (opción tvt_auto_home, definida en tvt_arreglar_todo()). */
 add_action(
 	'admin_init',
 	function () {
@@ -830,6 +868,7 @@ function tv_do_setup_pages() {
 		}
 	}
 	tv_create_categories();
+	/* Contenido cultural base con su fuente normativa; cada entrada se crea solo si no existe (clave _tv_demo_key). */
 	$base = array(
 		'cult_folclore'  => array( 'Folclore Veleño, patrimonio cultural inmaterial de la Nación', 'El Congreso de la República declaró patrimonio cultural inmaterial de la Nación el Folclore Veleño, el Festival Nacional de la Guabina y el Tiple, el Desfile de las Flores y la Parranda Veleña.', 'Ley 1602 de 2012, Congreso de Colombia' ),
 		'cult_bocadillo' => array( 'Bocadillo Veleño y su Denominación de Origen', 'La Superintendencia de Industria y Comercio informa que el Bocadillo Veleño está protegido mediante la Resolución 35076 del 15 de junio de 2017, que establece una zona geográfica delimitada que comprende, entre otros municipios, a Vélez. Cualquier uso comercial del nombre debe respetar las condiciones de protección.', 'Resolución 35076 de 2017, Superintendencia de Industria y Comercio (SIC)' ),
@@ -848,6 +887,7 @@ function tv_do_setup_pages() {
 	tv_done( 'pages' );
 }
 
+/* Paso 4 (opcional). Crea 3 productores y 3 productos ficticios, marcados con _tv_demo = 1 para poder eliminarlos después. */
 add_action( 'admin_post_tv_load_demo', 'tv_do_load_demo' );
 function tv_do_load_demo() {
 	tv_guard( 'tv_load_demo' );
@@ -898,6 +938,7 @@ function tv_do_load_demo() {
 	tv_done( 'demo' );
 }
 
+/* Elimina definitivamente solo los productores y productos marcados con _tv_demo = 1. */
 add_action( 'admin_post_tv_remove_demo', 'tv_do_remove_demo' );
 function tv_do_remove_demo() {
 	tv_guard( 'tv_remove_demo' );

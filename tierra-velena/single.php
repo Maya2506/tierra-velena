@@ -1,6 +1,6 @@
 <?php
 /**
- * Entradas individuales, contenido cultural y perfiles de productor.
+ * Vista individual genérica: banner, imagen destacada, contenido y enlace de retorno según el tipo de contenido.
  *
  * @package tierra-velena
  */

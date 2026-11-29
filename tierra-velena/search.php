@@ -1,6 +1,6 @@
 <?php
 /**
- * Plantilla de respaldo (entradas, archivos y búsqueda general).
+ * Resultados de búsqueda general (banner «Resultados de la búsqueda» y listado en tarjetas).
  *
  * @package tierra-velena
  */

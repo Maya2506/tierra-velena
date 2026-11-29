@@ -12,12 +12,14 @@
 | Tinta (texto) | `#2A2018` |
 
 ## Tipografías (incluidas, licencia OFL, sin conexión a internet)
-- **Títulos:** Bitter (serif cálida, de aire artesanal), pesos 100 a 900.
+- **Títulos:** Bitter (serif de carácter artesanal), pesos 100 a 900.
 - **Texto:** Source Sans 3, pesos 200 a 900.
 - Recortadas a letras latinas con tildes y ñ (≈ 100 KB entre las dos).
 
 ## Ilustraciones propias (SVG, en `assets/img/`)
-`simbolo.svg` (logo, con la iglesia de torre de reloj), `logo-horizontal.svg`, `hero.svg` (plaza de Vélez con iglesia, casas, flores, colibrí e instrumentos), `iglesia.svg` (iglesia con torre de reloj, cúpula y nave de tejas), `colibri.svg`, `flores-mural.svg`, `guirnalda.svg`, `bocadillo.svg`, `fondo-mural.svg`, `placeholder.svg` (producto sin foto). Iconos en `iconos/`: cesta, productor (con sombrero), bocadillo, guayaba, colibrí, flor, montaña y los 13 instrumentos (ver `INSTRUMENTOS.md`).
+`simbolo.svg` (logo, con la iglesia), `logo-horizontal.svg`, `hero.svg` (plaza de Vélez con iglesia, casas, flores, colibrí e instrumentos), `iglesia.svg`, `colibri.svg`, `guirnalda.svg`, `fondo-mural.svg` y `placeholder.svg` (producto sin foto). Iconos en `iconos/`: cesta, productor (con sombrero), bocadillo, guayaba, colibrí, flor, montaña y los 13 instrumentos (ver `INSTRUMENTOS.md`).
+
+Las fotografías del tema (`assets/img/fotos/`) y sus créditos se describen en `CREDITOS_IMAGENES.md`.
 
 ## Fondos por página
 | Página | Banner | Fondo común |
@@ -29,7 +31,7 @@
 | Conoce Vélez | Terracota | ídem |
 | Contacto | Amarillo | ídem |
 | Ayuda y avisos, 404, resultados | Crema | ídem |
-Todos los banners llevan guirnalda de flores en la base, los instrumentos típicos de su sección y colibrí a la derecha (instrumentos y colibrí se ocultan en celulares angostos).
+Todos los banners llevan guirnalda de flores en la base, los instrumentos típicos de su sección y un colibrí a la derecha (instrumentos y colibrí se ocultan en celulares angostos).
 
 ## Elementos interactivos y su destino
 | Elemento | Dónde | Destino |

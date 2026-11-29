@@ -17,9 +17,9 @@ $tv_velez = tvt_page_url( 'conoce-velez' );
 $tv_ayuda = tvt_page_url( 'ayuda-y-avisos' );
 
 /*
- * Portada = la página estática elegida en Ajustes > Lectura (por defecto «¿Quiénes somos?»).
- * Su título, texto, fotos y botones se editan en Páginas > Editar; aquí solo se les da marco.
- * Si la página tiene «Imagen destacada», esa foto reemplaza la ilustración de la portada.
+ * La portada muestra la página estática configurada en Ajustes > Lectura (por defecto «¿Quiénes somos?»).
+ * El título, texto, fotos y botones provienen del editor de páginas; esta plantilla solo aporta el marco visual.
+ * Si la página tiene imagen destacada, esa imagen reemplaza la ilustración del banner.
  */
 $tv_es_pagina = is_page();
 $tv_hero_foto = '';
@@ -112,7 +112,7 @@ if ( $tv_es_pagina && has_post_thumbnail( get_queried_object_id() ) ) {
 	</section>
 
 	<?php
-	/* Productos recientes + categorías en una sola sección (antes eran dos bandas separadas). */
+	/* Sección única de productos recientes y categorías. */
 	$tv_terms = taxonomy_exists( 'product_cat' ) ? get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) ) : array();
 	$tv_cats  = array();
 	if ( ! is_wp_error( $tv_terms ) ) {

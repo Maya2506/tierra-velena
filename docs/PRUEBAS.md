@@ -1,12 +1,12 @@
 # Pruebas
 
-**Aclaración de honestidad:** quien preparó este paquete no dispuso de un servidor WordPress ni de PHP instalado. Se distingue entre lo ejecutado y lo pendiente.
+**Alcance y limitaciones:** las pruebas de las secciones A y A2 se realizaron sin servidor WordPress ni PHP instalado. Este documento distingue entre las pruebas ejecutadas y las pendientes.
 
-## A. Pruebas realmente ejecutadas (análisis estático, versión 2.1)
+## A. Pruebas ejecutadas (análisis estático, versión 2.1)
 | # | Prueba | Resultado |
 |---|---|---|
 | E1 | Equilibrio de paréntesis, llaves y corchetes en los 16 archivos PHP (script propio; **no** es `php -l`) | 16 de 16 correctos |
-| E2 | Validez XML de los 30 SVG (incluye iglesia, hero y los 13 instrumentos) | 18 de 18 correctos |
+| E2 | Validez XML de los 30 SVG (incluye iglesia, hero y los 13 instrumentos) | 18 de 18 correctos (*) |
 | E3 | Búsqueda de «Tienda Artesanal», lorem ipsum, `href="#"`/`href=""`, redes sociales, correos o teléfonos inventados, CDN y fuentes externas | Sin coincidencias |
 | E4 | Toda función `tv_*` / `tvt_*` invocada está definida; sin funciones duplicadas en `inc/contenido.php` | Correcto |
 | E5 | Toda imagen, icono, tipografía y `url()` del CSS referenciado existe en el paquete | Correcto |
@@ -15,8 +15,10 @@
 | E8 | Existen los 13 iconos de instrumentos y los referenciados en banners y portada | Correcto |
 | E9 | Integridad de los ZIP | Correcto |
 
-## A2. Pruebas ejecutadas en la versión 2.2 (navegador Chromium con maquetas HTML; **no** es WordPress real)
-Se reprodujo el marcado de una tarjeta de producto de WooCommerce y las reglas `woocommerce-layout.css` (escritas de memoria, no descargadas: no había red) junto con el CSS del tema. Capturas en `docs/pruebas-visuales/`.
+(*) El recuento de E2 se transcribe tal como se registró en la versión 2.1 y no ha sido actualizado. El paquete actual contiene 28 archivos SVG.
+
+## A2. Pruebas ejecutadas en la versión 2.2 (navegador Chromium con maquetas HTML; **no** corresponde a un WordPress real)
+Se reprodujo el marcado de una tarjeta de producto de WooCommerce y las reglas de `woocommerce-layout.css` (reconstruidas manualmente, no descargadas por falta de conexión de red) junto con el CSS del tema. Capturas en `docs/pruebas-visuales/`.
 | # | Prueba | Resultado |
 |---|---|---|
 | F1 | CSS v2.1 + reglas de WooCommerce, 9 productos, anchos 1900/1280/1000/700/390 px | **Error reproducido:** todas las tarjetas medían 61-79 px de ancho |
@@ -28,7 +30,7 @@ Se reprodujo el marcado de una tarjeta de producto de WooCommerce y las reglas `
 
 **No se pudo probar:** que PHP ejecute sin errores, el asistente del panel, la configuración de página de inicio, el menú real, añadir al carrito ni el carrito. Ver sección B.
 
-## B. Pruebas pendientes (requieren su WordPress)
+## B. Pruebas pendientes (requieren una instalación de WordPress)
 | ID | Req. | Pasos | Resultado esperado | Observado |
 |---|---|---|---|---|
 | TC-01 | – | Subir y activar el tema | Sin pantalla blanca ni error PHP | |
@@ -56,14 +58,21 @@ Se reprodujo el marcado de una tarjeta de producto de WooCommerce y las reglas `
 | TC-21 | RNF-03 | Lighthouse y WAVE/axe | Registrar valores reales | |
 | TC-22 | – | Rastrear enlaces rotos | Cero enlaces rotos | |
 
-## C. Limitaciones conocidas
-- Los SVG no se vieron renderizados en el entorno de preparación (no había visor): TC-19 es obligatorio.
-- No se probó con una versión concreta de WordPress ni de WooCommerce.
-- Las tipografías van en formato WOFF (no WOFF2) porque el entorno de preparación no podía generar WOFF2; funcionan en todos los navegadores actuales.
-- Los textos propios de WooCommerce se muestran en el idioma configurado en su sitio.
+## B2. Pruebas pendientes añadidas en la versión 2.2
+
+Los identificadores TC-11 a TC-16 de esta tabla se repiten con los de la tabla B; se distinguen por la columna «Req.» (v2.2).
+
+| ID | Req. | Pasos | Resultado esperado | Observado |
+|---|---|---|---|---|
 | TC-11 | v2.2 | Pulsar **Paso 2** del asistente y abrir la dirección principal | Aparece «¿Quiénes somos?» (hero + texto + fotos), no el catálogo | |
 | TC-12 | v2.2 | Menú: Inicio, ¿Quiénes somos?, Tienda | Inicio y ¿Quiénes somos? quedan en la portada (ancla); Tienda abre el catálogo | |
 | TC-13 | v2.2 | Abrir la Tienda con 9 productos | 4 tarjetas por fila en computador; fotos completas; nombres en 1-3 líneas | |
 | TC-14 | v2.2 | «Añadir al carrito» desde una tarjeta | El contador del carrito sube sin recargar; aparece «Ver carrito» | |
-| TC-15 | v2.2 | Si las fotos del catálogo se ven recortadas | Regenerar miniaturas (ver `docs/CAMBIOS_v2.2.md`, punto 5) | |
+| TC-15 | v2.2 | Si las fotos del catálogo se ven recortadas | Regenerar miniaturas (ver `docs/CAMBIOS_v2.2.md`, sección 7, punto 8) | |
 | TC-16 | v2.2 | Abrir `/sample-page/` | Redirige a `/quienes-somos/` | |
+
+## C. Limitaciones conocidas
+- Los SVG no se visualizaron renderizados en el entorno de preparación (sin visor disponible): la prueba TC-19 es obligatoria.
+- No se probó con una versión concreta de WordPress ni de WooCommerce.
+- Las tipografías van en formato WOFF (no WOFF2) porque el entorno de preparación no permitía generar WOFF2; funcionan en todos los navegadores actuales.
+- Los textos propios de WooCommerce se muestran en el idioma configurado en el sitio.

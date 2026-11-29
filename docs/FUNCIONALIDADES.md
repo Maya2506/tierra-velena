@@ -2,7 +2,7 @@
 
 Referencias RF/RNF: tabla 4 del documento maestro (Fase 3).
 
-> Desde la versión 2.1 el plugin está integrado en el tema (`inc/contenido.php`). Una sola instalación.
+> Desde la versión 2.1 el plugin está integrado en el tema (`inc/contenido.php`), por lo que se requiere una sola instalación.
 
 ## Tema `tierra-velena`
 | Área | Funcionalidad | Requisito |
@@ -17,7 +17,9 @@ Referencias RF/RNF: tabla 4 del documento maestro (Fase 3).
 | Productores | Listado y perfil con productos asociados | RF-03 |
 | Cultura | Listado y detalle con fuente visible | RF-04 |
 | Accesibilidad | Enlace «Saltar al contenido», foco visible, etiquetas en iconos y formularios, respeta «reducir movimiento» | RNF-02 |
-| Pie | Marca, menú del pie, aviso de prototipo y créditos académicos. Sin redes sociales (no hay cuentas validadas) ni datos de contacto inventados | RF-08 |
+| Galería | «Vélez en imágenes»: foto grande con cambio por desvanecimiento, miniaturas, flechas, teclado, deslizamiento táctil y pausa. Se administra en *Galería de Vélez* y puede insertarse con el shortcode `[tv_galeria]` (ver `CAMBIOS_v2.6.md`) | – |
+| Caché | Vaciado de la caché de plugins comunes al actualizar el tema o guardar la galería; botón «Vaciar caché del sitio» (ver `CAMBIOS_v2.6.md`) | – |
+| Pie | Marca, menú del pie, aviso de prototipo y créditos académicos. No incluye redes sociales (no hay cuentas validadas) ni datos de contacto no verificados | RF-08 |
 
 ## Contenido y asistente (`inc/contenido.php`)
 | Funcionalidad | Requisito |
@@ -35,7 +37,12 @@ Referencias RF/RNF: tabla 4 del documento maestro (Fase 3).
 Inicio (portada = «¿Quiénes somos?»), ¿Quiénes somos? (ancla dentro de la portada), Tienda (la tienda existente), Productores, Cultura y tradición, Conoce Vélez, Contacto, Ayuda y avisos; además deja el Carrito y Finalizar compra con sus códigos cortos de WooCommerce.
 
 ## Contenido cultural base (con fuente)
-Ley 1602 de 2012 (Folclore Veleño y otras manifestaciones), Resolución 35076 de 2017 de la SIC (Denominación de Origen del Bocadillo Veleño) y Ley 2184 de 2022 (oficios artesanales). Los textos se redactaron a partir de lo que ya consta en el documento de Fase 3.
+Ley 1602 de 2012 (Folclore Veleño y otras manifestaciones), Resolución 35076 de 2017 de la SIC (Denominación de Origen del Bocadillo Veleño) y Ley 2184 de 2022 (oficios artesanales). Los textos se redactaron a partir del contenido del documento de la Fase 3.
 
-## Pendiente por parte del equipo (no inventado)
-Productores reales con su autorización, fotografías propias o autorizadas, datos de contacto institucionales, redes sociales si existen, y textos culturales adicionales con fuente.
+## Pendiente por parte del equipo del proyecto
+No se incluyen datos inventados en sustitución de lo siguiente:
+- Productores reales con su autorización.
+- Fotografías propias o autorizadas.
+- Datos de contacto institucionales.
+- Redes sociales, si existen.
+- Textos culturales adicionales con su fuente.

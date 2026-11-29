@@ -1,6 +1,6 @@
 <?php
 /**
- * Plantilla de respaldo (entradas, archivos y búsqueda general).
+ * Archivos de entradas (categorías, etiquetas, fechas). El mismo código atiende búsqueda y listado general.
  *
  * @package tierra-velena
  */

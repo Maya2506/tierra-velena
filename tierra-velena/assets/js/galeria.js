@@ -1,4 +1,7 @@
-/* Galería «Vélez en imágenes»: una foto grande con cambio suave, miniaturas, flechas, teclado, deslizar con el dedo y pausa. Sin librerías. Respeta «reducir movimiento». */
+/*
+ * Galería «Vélez en imágenes»: foto grande con cambio por desvanecimiento, miniaturas, flechas, teclado,
+ * deslizamiento táctil y pausa. Sin dependencias. Respeta prefers-reduced-motion (sin avance automático).
+ */
 (function () {
 	'use strict';
 	var root = document.querySelector('[data-tv-carrusel]');
@@ -13,6 +16,7 @@
 	var act = 0, timer = null, sobre = false, pausado = false;
 	var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+	/* Sincroniza diapositiva activa, miniaturas (aria-current), leyenda, contador y centra la miniatura activa. */
 	function pintar() {
 		slides.forEach(function (s, i) {
 			s.classList.toggle('is-activa', i === act);
@@ -31,6 +35,7 @@
 	}
 	function ir(i) { act = (i + n) % n; pintar(); }
 	function parar() { if (timer) { clearInterval(timer); timer = null; } }
+	/* Avance automático cada 6 s; no se activa con movimiento reducido, pausa manual, puntero (ratón) encima, una sola foto o pestaña oculta. */
 	function auto() {
 		parar();
 		if (reducido || sobre || pausado || n < 2 || document.hidden) { return; }
@@ -54,6 +59,7 @@
 	root.addEventListener('keydown', function (e) {
 		if (e.key === 'ArrowLeft') { ir(act - 1); } else if (e.key === 'ArrowRight') { ir(act + 1); }
 	});
+	/* Deslizamiento táctil: un desplazamiento horizontal mayor de 40 px cambia de foto. */
 	var x0 = null;
 	root.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
 	root.addEventListener('pointerup', function (e) {

@@ -1,4 +1,7 @@
-/* Tierra Veleña – menú móvil y panel de búsqueda (sin dependencias). */
+/*
+ * Tierra Veleña – menú móvil y panel de búsqueda (sin dependencias).
+ * Alterna aria-expanded en los botones, cierra ambos con Escape y evita enviar campos vacíos del buscador.
+ */
 (function () {
 	'use strict';
 

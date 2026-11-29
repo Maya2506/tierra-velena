@@ -1,8 +1,9 @@
 # Instrumentos típicos veleños: dibujo, distribución y fuentes
 
-Los 13 instrumentos pedidos están dibujados como ilustraciones propias (SVG) en `tierra-velena/assets/img/iconos/`. **Son representativas**: ninguna reproduce un modelo ni una fotografía concreta.
+Los 13 instrumentos solicitados están representados como ilustraciones propias (SVG) en `tierra-velena/assets/img/iconos/`. Son representaciones genéricas: ninguna reproduce un modelo ni una fotografía concretos.
 
-## Dónde aparece cada uno
+## Ubicación de cada instrumento
+
 | Instrumento | Portada (escena) | Banner de página | Sección «El sonido del folclor veleño» |
 |---|---|---|---|
 | Tiple | Sí (junto a la iglesia) | Cultura y tradición | Sí |
@@ -19,12 +20,14 @@ Los 13 instrumentos pedidos están dibujados como ilustraciones propias (SVG) en
 | Chuchos | Sí | Catálogo, carrito y compra | Sí |
 | Flautas de caña | Sí | Contacto | Sí |
 
-## Qué respaldan las fuentes consultadas (28-nov-2026)
-- **Cuerdas:** tiple, requinto y guitarra; la bandola figura entre los instrumentos de la guabina (Wikipedia, «Guabina») y de la música andina.
-- **Percusión y raspado:** chucho, alfandoque, carraca, guacharaca, quiribillo y esterilla; **membranófonos:** zambumbia (Cáceres, sitio sobre instrumentos de Vélez).
-- **Cucharas de madera:** Universidad de los Andes (OPCA). **Flauta de caña, esterilla y quiribillo:** Ministerio de Cultura (set de iniciación Andino Centro Oriente).
-- **Cómo se hacen:** la esterilla con cañas amarradas con cabuya y se toca frotándola; el chucho con media totuma con semillas cubierta con tela; la carraca puede ser la quijada de un burro (Vanguardia, 12-jun-2024, artesano Israel Atuesta).
+## Respaldo de las fuentes consultadas (28-nov-2026)
 
-## Lo que debe verificar
-- El **quiribillo**, la **zambumbia**, el **alfandoque** y las **flautas de caña** están dibujados de forma genérica porque las fuentes encontradas no describen su forma exacta. Si tiene una foto autorizada de un artesano veleño, se puede ajustar el dibujo.
-- El texto «Instrumentos del folclor veleño» que crea el asistente cita fuentes web (incluida Wikipedia). Para la entrega final conviene sustituirlas por fuentes académicas o institucionales en formato APA 7 y pedirle el visto bueno al tutor.
+- **Cuerdas:** tiple, requinto y guitarra; la bandola figura entre los instrumentos de la guabina (Wikipedia, «Guabina») y de la música andina.
+- **Percusión y raspado:** chucho, alfandoque, carraca, guacharaca, quiribillo y esterilla. **Membranófonos:** zambumbia (Cáceres, sitio sobre instrumentos de Vélez).
+- **Cucharas de madera:** Universidad de los Andes (OPCA). **Flauta de caña, esterilla y quiribillo:** Ministerio de Cultura (set de iniciación Andino Centro Oriente).
+- **Elaboración:** la esterilla se hace con cañas amarradas con cabuya y se toca frotándola; el chucho, con media totuma con semillas cubierta con tela; la carraca puede ser la quijada de un burro (Vanguardia, 12-jun-2024, artesano Israel Atuesta).
+
+## Puntos por verificar
+
+- El **quiribillo**, la **zambumbia**, el **alfandoque** y las **flautas de caña** se dibujaron de forma genérica porque las fuentes consultadas no describen su forma exacta. Si se dispone de una fotografía autorizada de un artesano veleño, el dibujo puede ajustarse.
+- El texto «Instrumentos del folclor veleño» que crea el asistente cita fuentes web (incluida Wikipedia). Para la entrega final se recomienda sustituirlas por fuentes académicas o institucionales en formato APA 7 y obtener la validación del tutor.

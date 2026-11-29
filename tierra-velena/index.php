@@ -1,6 +1,6 @@
 <?php
 /**
- * Plantilla de respaldo (entradas, archivos y búsqueda general).
+ * Plantilla de respaldo de la jerarquía de WordPress: entradas, archivos y búsqueda general.
  *
  * @package tierra-velena
  */

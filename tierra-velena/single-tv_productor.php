@@ -1,6 +1,6 @@
 <?php
 /**
- * Entradas individuales, contenido cultural y perfiles de productor.
+ * Vista individual de productor. Oficio, zona y productos asociados se añaden desde tv_append_details().
  *
  * @package tierra-velena
  */

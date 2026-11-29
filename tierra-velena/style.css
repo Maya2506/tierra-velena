@@ -152,13 +152,12 @@ label{font-weight:600}
 .tv-buscador input[type=search],.tv-buscador select{flex:1 1 170px;min-height:46px}
 
 /* ===== WooCommerce: catálogo =====
-   CAUSA DEL PROBLEMA DE LAS TARJETAS ESTRECHAS (v2.1): WooCommerce (woocommerce-layout.css) da a cada
-   "li.product" un ancho en porcentaje (22,05 % / 30,75 % / 48 %) y un margen derecho del 3,8 %, pensados
-   para un diseño con floats. El tema ya convertía "ul.products" en cuadrícula (grid), y ese porcentaje se
-   calculaba sobre la CELDA, no sobre la fila: cada tarjeta medía ~22 % de su celda (60-75 px). Además las
-   reglas de WooCommerce eran MÁS específicas que las del tema, por eso las del tema perdían.
-   Solución: (1) neutralizar ancho, flotado y margen del li, con selectores más específicos y !important solo
-   en esas tres propiedades; (2) cuadrícula con columnas de mínimo 255 px que se adapta sola. */
+   Contexto: woocommerce-layout.css asigna a "li.product" un ancho porcentual (22,05 % / 30,75 % / 48 %) y un
+   margen derecho de 3,8 %, pensados para maquetación con floats. Al convertir "ul.products" en cuadrícula
+   (grid), ese porcentaje se calcula sobre la celda y no sobre la fila, por lo que cada tarjeta ocupaba ~22 %
+   de su celda (60-75 px). Además, esas reglas tienen mayor especificidad que las del tema.
+   Solución: (1) neutralizar ancho, float y margen del li con selectores más específicos y !important solo en
+   esas tres propiedades; (2) cuadrícula con columnas de mínimo 255 px que se ajusta al ancho disponible. */
 .woocommerce-breadcrumb{font-size:.9rem;margin-bottom:12px}
 .woocommerce .woocommerce-result-count{margin:0 0 14px}
 .woocommerce .woocommerce-ordering{margin:0 0 14px}
@@ -185,7 +184,7 @@ html body :is(.woocommerce,.tv-main) ul.products li.product.type-product:hover{t
 .woocommerce ul.products li.product .price ins{order:2;font-size:1.3rem;font-weight:700;background:none;text-decoration:none;color:var(--terracota)}
 .woocommerce ul.products li.product .price .amount{text-decoration:inherit}
 
-/* Etiqueta de oferta: ya no flota sobre la foto, va en la fila del precio */
+/* Etiqueta de oferta: posición estática en la fila del precio, sin superponerse a la foto */
 .woocommerce ul.products li.product span.onsale{grid-area:3/2/4/3;position:static;justify-self:end;margin:0 0 4px;min-width:0;min-height:0;font-size:.8rem;line-height:1;padding:7px 11px;border-radius:999px;background:var(--rosado);color:#fff;font-weight:700}
 .woocommerce ul.products li.product .star-rating{grid-column:1/-1;margin:0 0 6px}
 
@@ -255,7 +254,7 @@ html body :is(.woocommerce,.tv-main) ul.products li.product.type-product:hover{t
 .tv-icono{display:block;margin-bottom:10px}
 .tv-banda .tv-icono{margin-inline:auto}
 
-/* ===== Botones de agregar al carrito (amarillo, como en la referencia) ===== */
+/* ===== Botones de agregar al carrito (amarillo) ===== */
 .woocommerce ul.products li.product .button,.woocommerce div.product form.cart .button,.woocommerce a.added_to_cart{background:var(--amarillo);color:var(--tinta);text-transform:uppercase;letter-spacing:.05em;font-size:.9rem}
 .woocommerce ul.products li.product .button:hover,.woocommerce div.product form.cart .button:hover,.woocommerce a.added_to_cart:hover{background:#d99f1a;color:var(--tinta)}
 .tv-main,.tv-seccion{position:relative}

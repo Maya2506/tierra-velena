@@ -1,6 +1,6 @@
 <?php
 /**
- * Entradas individuales, contenido cultural y perfiles de productor.
+ * Vista individual de contenido cultural. La fuente, la autoría y la fecha de consulta se añaden desde tv_append_details().
  *
  * @package tierra-velena
  */
